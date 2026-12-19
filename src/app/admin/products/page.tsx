@@ -124,10 +124,13 @@ export default async function AdminProductsPage({
                   </td>
                   <td className="p-4 text-muted-foreground">{product.sku}</td>
                   <td className="p-4 text-muted-foreground">
-                    {(product.category as { name: string } | null)?.name?.replace(
-                      " Sunglasses",
-                      ""
-                    ) || "—"}
+                    {(
+  (Array.isArray(product.category)
+    ? product.category[0]?.name
+    : (product.category as any)?.name
+  )?.replace(" Sunglasses", "") || "—"
+)}
+
                   </td>
                   <td className="p-4">
                     {product.sale_price ? (
